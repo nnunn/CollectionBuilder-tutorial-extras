@@ -1,0 +1,86 @@
+<h1>Collection Builder Tutorial Extra Content</h1> 
+<h2>Adding Thumbnails when you have PDF files</h2>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adding Custom Thumbnails for PDF Files</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        pre {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            overflow-x: auto;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        ol {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <p>If you are comfortable experimenting with code and HTML, here's an example of an advanced customization option that goes beyond the prerequisites for this tutorial.</p>
+
+    <p>If you are using PDF files, as we did in our example, by default, you will not have thumbnails when browsing. To add a thumbnail, the first step is to add the URL to the image to your metadata CSV, <a href="https://github.com/sarahseverson/ph-demo-playbills/blob/main/_data/ph-demo-playbills.csv">see our example</a>, in your <strong>_data folder</strong> in a new column named <strong>image_thumb</strong>.</p>
+
+    <p>The second step is to configure some layout files to instruct the page: if a custom thumbnail image is available, use it instead of the default icon.</p>
+
+    <ol>
+        <li>
+            <p>Find the following file: <strong>_includes/js/browse-js.html.</strong></p>
+        </li>
+        
+        <li>
+            <p>Find the section that starts with:</p>
+            <pre><code>var items = [</code></pre>
+            <p>Inside the curly braces <code>{ ... }</code> for each item, add this line somewhere near the top:</p>
+            <pre><code>"image_thumb": {{ i.image_thumb | jsonify }},</code></pre>
+            <p>For example, the block might look like this:</p>
+            <pre><code>{ "title":{{ i.title | strip | jsonify }},
+  "format":{{ i.format | jsonify }},
+  "image_thumb": {{ i.image_thumb | jsonify }},
+  ...
+}</code></pre>
+            <p>This adds the thumbnail value from your metadata into the JavaScript object so it can be used later.</p>
+        </li>
+        
+        <li>
+            <p><strong>Update the makeCard() function to show the thumbnail:</strong></p>
+            <p>In the same file, find the <code>makeCard(obj)</code> function. In that function, find this section:</p>
+            <pre><code>// thumb for non-photo items
+if(thumbSrc){
+    card += '&lt;p&gt;&lt;a href="' + itemHref + '"&gt;&lt;img class="lazyload w-50" data-src="' + thumbSrc + '" alt="Image of ' + obj.title + '"&gt;&lt;/a&gt;&lt;/p&gt;';
+}</code></pre>
+            <p>Replace that whole part with this:</p>
+            <pre><code>// show thumbnail if available
+if(obj.image_thumb) {
+    card += '&lt;p&gt;&lt;a href="' + itemHref + '"&gt;&lt;img class="lazyload w-50" data-src="' + obj.image_thumb + '" alt="Thumbnail of ' + obj.title + '"&gt;&lt;/a&gt;&lt;/p&gt;';
+} else if(thumbSrc){
+    card += '&lt;p&gt;&lt;a href="' + itemHref + '"&gt;&lt;img class="lazyload w-50" data-src="' + thumbSrc + '" alt="Icon of ' + obj.title + '"&gt;&lt;/a&gt;&lt;/p&gt;';
+}</code></pre>
+        </li>
+    </ol>
+</body>
+</html>
