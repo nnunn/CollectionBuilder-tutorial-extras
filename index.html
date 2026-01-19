@@ -1,4 +1,4 @@
-<h1>Collection Builder Tutorial Extra Content</h1> 
+<h1>Collection Builder Tutorial - Extra Content</h1> 
 <h2>Adding Thumbnails when you have PDF files</h2>
 
 <!DOCTYPE html>
@@ -41,9 +41,9 @@
     </style>
 </head>
 <body>
-    <p>If you are comfortable experimenting with code and HTML, here's an example of an advanced customization option that goes beyond the prerequisites for this tutorial.</p>
+    <p>If you are comfortable experimenting with code and HTML, here's an example of an advanced customization option.</p>
 
-    <p>If you are using PDF files, as we did in our example, by default, you will not have thumbnails when browsing. To add a thumbnail, the first step is to add the URL to the image to your metadata CSV, <a href="https://github.com/sarahseverson/ph-demo-playbills/blob/main/_data/ph-demo-playbills.csv">see our example</a>, in your <strong>_data folder</strong> in a new column named <strong>image_thumb</strong>.</p>
+    <p>If you are using PDF files, as we did in our example, you will not have thumbnails when browsing. To add a thumbnail, the first step is to add the URL to the thumbnails to your metadata CSV in your <strong>_data folder</strong>. Add a new column named <strong>image_thumb</strong>.</p>
 
     <p>The second step is to configure some layout files to instruct the page: if a custom thumbnail image is available, use it instead of the default icon.</p>
 
@@ -82,5 +82,6 @@ if(obj.image_thumb) {
 }</code></pre>
         </li>
     </ol>
+    <p>If you navigate to your browse page you will now see the thumbnails.
 </body>
 </html>
